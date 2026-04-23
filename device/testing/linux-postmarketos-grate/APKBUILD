@@ -2,13 +2,11 @@
 # Co-Maintainer: Robert Eckelmann <longnoserob@postmarketos.org>
 maintainer="Svyatoslav Ryhel <clamor95@gmail.com>"
 pkgname=linux-postmarketos-grate
-pkgver=7.0.0
+pkgver=7.0.1
 pkgrel=0
 pkgdesc="Linux kernel with experimental patches for Tegra"
 arch="armv7"
-#TODO: restore after grate has been updated (longnoserob, 2026-03-31)
-#url="https://gitlab.com/grate-driver/linux"
-url="https://gitlab.com/clamor-s/linux"
+url="https://codeberg.org/libre-tegra/linux"
 license="GPL-2.0-only"
 options="!strip !check !tracedeps pmb:cross-native pmb:kconfigcheck-community pmb:kconfigcheck-uefi"
 makedepends="
@@ -21,20 +19,18 @@ makedepends="
 	openssl-dev
 	perl
 	postmarketos-installkernel
-	xz
+	zstd
 "
 
 # Source
 _flavor="${pkgname#linux-}"
-_tag="v${pkgver//_/-}-stable"
+_tag="stable"
 _carch="arm"
 _config="config-$_flavor.$arch"
-#TODO: restore source to $url/-/archive/$_tag/linux-$_tag.tar.bz2
-source="$pkgname-$_tag.tar.bz2::$url/-/archive/next/linux-next.tar.bz2
+source="$pkgname-$_tag.tar.gz::$url/archive/$_tag.tar.gz
 	$_config
 	0001-ARM-tegra-fix-wifi-on-Microsoft-Surface-RT.patch"
-#TODO: restore builddir="$srcdir/linux-$_tag"
-builddir="$srcdir/linux-next"
+builddir="$srcdir/linux"
 
 prepare() {
 	default_prepare
@@ -43,7 +39,6 @@ prepare() {
 
 build() {
 	unset LDFLAGS
-	make ARCH="$_carch" LLVM=1 tegra_csi_defconfig
 	make ARCH="$_carch" LLVM=1 \
 		KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-postmarketOS"
 }
@@ -64,7 +59,7 @@ package() {
 }
 
 sha512sums="
-c8f04a162200dce9dbd57b88d7fcbda50402b97ba09608beb98245efb400bff80d2aca819ff15409c01555585ccaa3ac847025c15ca67ff5e48b94ac4acd48e7  linux-postmarketos-grate-v7.0.0-stable.tar.bz2
-d42bbeae7133caad661637fbebbf8ca1796a3ee8ef83ebdcb8d304c02fe09f54fdf898836a0b3d2b8ecc86afeee21d86fe01eae35637a72d9e2a7c60c8a3d4a2  config-postmarketos-grate.armv7
+fa6a723db93d0c4c799ca8fb69a37ce13cc98a80ff688bc45dea7bd6d36df05b8f0deaa15a416e271a4ea0c5bb2097e63fc2d0a02903f11e6c404fbec82718a2  linux-postmarketos-grate-stable.tar.gz
+bd6182e1f53a0a4ad6fc7399a3f1a54a37c13ee90d6a8ae0b2048afbe47c5a881fca2ea007b9b553b06c02631d6c2dbf8a066b4bbdd426126ca7627bad411b7f  config-postmarketos-grate.armv7
 0d12323fa469f87c3b801fb2088bb36ce1fbbbff22ffef010f1ae5f8a976af286d0fd7ad8e1ce2e5f677f873f0b7206700cf096ff4f0fb7523d7901e81b049a4  0001-ARM-tegra-fix-wifi-on-Microsoft-Surface-RT.patch
 "
