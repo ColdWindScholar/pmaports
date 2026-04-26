@@ -1,0 +1,33 @@
+# Reference: <https://postmarketos.org/devicepkg>
+maintainer="Alex-min <contact@alex-min.fr>"
+pkgname=device-samsung-jflte
+pkgdesc="Samsung Galaxy S4"
+pkgver=6
+pkgrel=0
+url="https://postmarketos.org"
+license="MIT"
+arch="armv7"
+options="!check !archcheck"
+depends="
+	linux-samsung-jflte
+	mkbootimg
+	postmarketos-base
+"
+makedepends="devicepkg-dev"
+source="
+	deviceinfo
+	kernel-cmdline.conf
+"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+}
+
+sha512sums="
+c38b26f8a0fd05d7894347fd5142ba8005e7d52389dff0bc015423ff43d4aa33e84a0f8ec09d1ff32ac845255430e358075e846decc64117e55ada84932e728e  deviceinfo
+8bc79847b4e25f0baed1aa44dff48d80e256d1f44e4376c09513b8b05dd1c5fd98d2ae6b37311229e8a6d5c9bd537b70cddb9624472ca0b9c3d627def92646dc  kernel-cmdline.conf
+"
