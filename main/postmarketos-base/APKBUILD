@@ -1,7 +1,7 @@
 # Co-Maintainer: Achill Gilgenast <achill@achill.org>
 maintainer="Clayton Craft <clayton@craftyguy.net>"
 pkgname=postmarketos-base
-pkgver=57
+pkgver=58
 pkgrel=0
 pkgdesc="Meta package for minimal postmarketOS base"
 url="https://postmarketos.org"
@@ -74,6 +74,7 @@ _source644="
 	usr/lib/kernel-cmdline.d/00-base.conf
 	usr/lib/kernel-cmdline.d/90-nosplash.conf
 	usr/lib/sysctl.d/90-disable-rp-filter.conf
+	usr/lib/modprobe.d/disable-alg.conf
 	usr/lib/sysctl.d/90-steam.conf
 	usr/lib/udev/rules.d/20-imagis-input.rules
 	usr/lib/udev/rules.d/20-tm2-touchkey-input.rules
@@ -296,6 +297,7 @@ e4576c58c35f80bedddb1e89e186f37d31a186d3e9eb046581b8c5d7b7d435e18924539e851d3e67
 2c251920d837bfef95f1ba5f768cd5365d2efce9f1b6454ceed574a16e04d29b7c8e866a9e811abd4699ce57c73962421a1859799f76c24c157b87b21f9039f3  rootfs-usr-lib-kernel-cmdline.d-00-base.conf
 4508cf512fa53236779c70e163fd2f13de8c8e8a53d0ee1a8b4214c12c88979f087614bec9b543662162b3665f4d3412d69fb2de1646342bf4cc5ec076b311cd  rootfs-usr-lib-kernel-cmdline.d-90-nosplash.conf
 b70ee1b39b5f33c9a3e6bf4259158519691c82c8cefb700d4df49eb749a2cce208082e00d4905b9eea2c4f75b6da62f73931931c92157b4132adb35dcf0e0a6f  rootfs-usr-lib-sysctl.d-90-disable-rp-filter.conf
+52facf416acbc5a6a1dbec8308d74d127e51f238719f381182f431efc4b97db8de5a9f4acbf5a9c1e175f2f3611711133c21f2b21760640d63c3808f59bb433a  rootfs-usr-lib-modprobe.d-disable-alg.conf
 6b16fd00756926c6fdc6f01960f59c854c90920dd9c0e67c19506a90fd26ac887a8dbfd5b1ec2712fff91f0369ddc5b91d56041360018d4d0c4d78e49733b644  rootfs-usr-lib-sysctl.d-90-steam.conf
 560d30c08856714f4bec805ca95fad767330d6fb3760096ffebdf35cad42d4ebea7dd2f5ee2e4d88596743e6717ca6ac2339d4d753feb3ca28e0090c585bf81e  rootfs-usr-lib-udev-rules.d-20-imagis-input.rules
 b61c6116f972df08f460494cf3b511b7cb4046a65bb3bd840cddb5ca98518c4514dc5f8a9330bc9ac630e5adbfecc839cbd21f70cac5000a30fd2daeab0f02d7  rootfs-usr-lib-udev-rules.d-20-tm2-touchkey-input.rules
