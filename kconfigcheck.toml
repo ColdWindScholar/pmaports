@@ -118,6 +118,9 @@ SECURITY = "y"
 SECURITYFS = "y"
 USER_NS = "y"
 UTS_NS = "y"
+# CVE-2026-31431
+["category:default"."<7.0.0"."all"]
+CRYPTO_USER_API_AEAD = "n"
 
 ["category:netmount".">=0.0.0"."all"]
 CACHEFILES = "m"
