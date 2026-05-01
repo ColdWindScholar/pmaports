@@ -4,8 +4,8 @@
 maintainer="Casey Connolly <kcxt@postmarketos.org>"
 _flavor="postmarketos-qcom-sdm845"
 pkgname=linux-$_flavor
-pkgver=6.16.7
-pkgrel=6
+pkgver=7.1_rc1
+pkgrel=0
 pkgdesc="Mainline Kernel fork for SDM845 devices"
 arch="aarch64"
 _carch="arm64"
@@ -28,14 +28,13 @@ makedepends="
 	zstd
 "
 
-_tag="sdm845-6.16.7-r0"
+_tag="sdm845-7.1-rc1-r0"
 _defconfig="defconfig"
 
 # Source
 source="
 	linux-$_tag.tar.gz::https://gitlab.com/sdm845-mainline/linux/-/archive/$_tag/linux-$_tag.tar.gz
 	config-postmarketos-qcom-sdm845.aarch64
-	0001-arm64-dts-qcom-sdm845-xiaomi-beryllium-Fix-compatibl.patch
 "
 builddir="$srcdir/linux-$_tag"
 
@@ -69,7 +68,7 @@ package() {
 		ARCH="$_carch" \
 		LLVM=1 \
 		INSTALL_PATH="$pkgdir"/boot/ \
-		INSTALL_MOD_PATH="$pkgdir" \
+		INSTALL_MOD_PATH="$pkgdir"/usr/ \
 		INSTALL_MOD_STRIP=1 \
 		INSTALL_DTBS_PATH="$pkgdir"/boot/dtbs-tmp
 
@@ -84,7 +83,6 @@ package() {
 }
 
 sha512sums="
-803d2cf85b248c3da41a9c9178d69d211eccf5d1adb72acd5343e09cbb65782f727e579939287c91712c69a862bed7344a0e2bc893c2791a971b6fed95ec6f1a  linux-sdm845-6.16.7-r0.tar.gz
-0f0e17d761f9b89f798e9126ae46a007eb7ed844fddb7aba9ebd946d3f28cfeb2fb295698d6a4c9f6e5a77ce7edd8b9be7edc28f97904d40575618c38e661788  config-postmarketos-qcom-sdm845.aarch64
-fbd04f5f429ca1067dadb4209d5279e5fd3cfb4a5ae5957e8e189488109a6cf44d27aa1f38cceb78e1cc360d3020b0c4342ca768243eb6ba7460093a1306b98c  0001-arm64-dts-qcom-sdm845-xiaomi-beryllium-Fix-compatibl.patch
+7e6bf63a6a09e5e20aba8099c279254d6a0f3bf537b7d271b7b0a19487491e562b82969ed3c1b88a4489db6ad27d10c510dfa060fb590178b0d3322d64c156da  linux-sdm845-7.1-rc1-r0.tar.gz
+3e9f07641b611cb5cbbdad1f3d9413011f74e30de68f62aa2e7bd328d8cfcfa0146ffb7fbf111623c0bd0d34582144f25510966277cca08d5886960e70dd0d23  config-postmarketos-qcom-sdm845.aarch64
 "
