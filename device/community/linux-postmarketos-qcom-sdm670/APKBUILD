@@ -3,7 +3,7 @@
 maintainer="Richard Acayan <mailingradian@gmail.com>"
 _flavor="postmarketos-qcom-sdm670"
 pkgname=linux-$_flavor
-pkgver=6.19.10
+pkgver=7.0.2_beta4
 pkgrel=0
 pkgdesc="Mainline Kernel fork for SDM670/SDM710 devices"
 arch="aarch64"
@@ -35,7 +35,6 @@ _tag="sdm670-v$pkgver"
 # Source
 source="
 	https://gitlab.com/sdm670-mainline/linux/-/archive/$_tag/linux-$_tag.tar.gz
-	0001-ASoC-qcom-qdsp6-q6asm-dai-Keep-stream-marked-running.patch
 	$_config
 "
 builddir="$srcdir/linux-$_tag"
@@ -74,7 +73,6 @@ package() {
 }
 
 sha512sums="
-e88abf25ae6e6da37069a2147b5c06aeffe9083879fe5877e17f8d27da73a05bfa60c80af68a73f2402ab9a009b2f1d13a96602a6ead9b63732e019d975dfee1  linux-sdm670-v6.19.10.tar.gz
-c30da4fb13415b0c30072cfb0c984454aaafbc90124ea399dce65f35baee0acc30f52f381ca44ebbddd028e4ff1b32b2c65eab2af8264309f0b2085bfb1ada5b  0001-ASoC-qcom-qdsp6-q6asm-dai-Keep-stream-marked-running.patch
-d014bb29168811406eded72037b27155398e5b423eccaae1c3d65fe35b67eb4a565fd2c014ee152fc598d948d0be40443a76ba9c481d13591d5774b5788dec10  config-postmarketos-qcom-sdm670.aarch64
+b200758533509557ddbda0cafaeeddf2e8e60d8510cbfa2b16560b6d12c1ef714b6432b0f3af9096562402f9176950f69b1888568629d74dde135a20b198a96c  linux-sdm670-v7.0.2_beta4.tar.gz
+a6728f9d070951a9436871b0e1f5a4d0f486f86e3739126dbe223a8573e789bc97f1061caae44ac3249589692e25ea8bdc4a5a29b09d4e77432dd1f4714d8658  config-postmarketos-qcom-sdm670.aarch64
 "
