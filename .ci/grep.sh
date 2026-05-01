@@ -1,4 +1,7 @@
 #!/bin/sh -e
+
+# shellcheck shell=busybox
+
 # Description: check various bad patterns with grep
 # https://postmarketos.org/pmb-ci
 
@@ -139,6 +142,18 @@ if [ -n "$CI_MERGE_REQUEST_DIFF_BASE_SHA" ]; then
 			grep --color=always -L '^maintainer="[^"]\+"$' $NEW_APKBUILDS
 			exit_code=1
 		fi
+	fi
+
+	# Get latest commit message in MR
+	COMMIT_MESSAGE=$(git log --format=%B -n 1)
+	if [ -n "$COMMIT_MESSAGE" ]; then
+		case "$COMMIT_MESSAGE" in
+			*"[ci:skip-grep]"*)
+				echo "WARNING: not checking packages with grep"
+				echo " ([ci:skip-grep])!"
+				exit_code=0
+				;;
+		esac
 	fi
 fi
 
